@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boudhina Sell | سوق الألعاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --bg: #0b0b0b;
+            --card: #161616;
+            --text: #ffffff;
+            --input-bg: #1f1f1f;
+            --whatsapp: #25D366;
+        }
+
+        .light-mode {
+            --bg: #f5f6f7;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --input-bg: #e0e0e0;
+        }
+
+        body {
+            margin: 0; font-family: 'Cairo', sans-serif;
+            background: var(--bg); color: var(--text);
+            transition: 0.3s; padding-bottom: 90px;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg); padding: 15px; position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .brand { 
+            font-weight: 800; font-size: 24px; color: var(--primary); 
+            display: flex; align-items: center; gap: 10px; 
+        }
+
+        /* Auth Screen */
+        #auth-screen {
+            position: fixed; inset: 0; background: #000; z-index: 3000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;
+        }
+
+        /* Sections */
+        .section { display: none; padding: 20px; max-width: 600px; margin: auto; animation: fadeIn 0.4s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Slider */
+        .slider-box { margin-bottom: 20px; border-radius: 20px; overflow: hidden; height: 160px; position: relative; }
+        .slider { display: flex; height: 100%; transition: 0.5s; }
+        .slide { min-width: 100%; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 15px; box-sizing: border-box;}
+
+        /* Input Styles */
+        input, select, textarea { 
+            width: 100%; padding: 14px; margin: 8px 0; border-radius: 12px; border: none; 
+            background: var(--input-bg); color: var(--text); box-sizing: border-box;
+        }
+
+        .btn-main { 
+            background: var(--primary); color: #000; padding: 15px; border: none; border-radius: 12px; 
+            width: 100%; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        /* Card Styles */
+        .card { background: var(--card); border-radius: 25px; overflow: hidden; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 15px; }
+
+        /* Nav */
+        .nav {
+            position: fixed; bottom: 0; width: 100%; height: 75px;
+            background: var(--bg); display: flex; justify-content: space-around; align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .nav-btn { background: none; border: none; color: #666; font-size: 22px; cursor: pointer; }
+        .nav-btn.active-link { color: var(--primary); }
+
+        .upload-zone { 
+            width: 100%; height: 150px; background: var(--input-bg); border: 2px dashed #444; 
+            border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .upload-zone img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-screen">
+        <div style="text-align: center; width: 100%; max-width: 350px;">
+            <i class="fa-solid fa-right-left" style="font-size: 50px; color: var(--primary); margin-bottom: 10px;"></i>
+            <h1 style="color:var(--primary); margin: 0 0 20px 0;">Boudhina Sell</h1>
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="reg-name" placeholder="الاسم">
+                <input type="text" id="reg-lname" placeholder="اللقب">
+            </div>
+            <input type="email" id="reg-email" placeholder="البريد الإلكتروني">
+            <input type="password" id="reg-pass" placeholder="كلمة المرور">
+            <button class="btn-main" onclick="register()">إنشاء حساب جديد</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand">
+            <i class="fa-solid fa-right-left"></i>
+            Boudhina Sell
+        </div>
+    </header>
+
+    <div id="home" class="section active">
+        <div class="slider-box">
+            <div class="slider" id="mainSlider">
+                <div class="slide" style="background-image: linear-gradient(transparent, #000), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600')">
+                    <span style="background:var(--primary); color:#000; padding:2px 10px; border-radius:5px; font-weight:bold;">جديدنا</span>
+                </div>
+                <div class="slide" style="background-image: linear-gradient(transparent, #000), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600')">
+                    <span style="background:var(--whatsapp); color:#fff; padding:2px 10px; border-radius:5px; font-weight:bold;">دعم واتساب</span>
+                </div>
+            </div>
+        </div>
+        <input type="text" id="searchInput" onkeyup="searchPosts()" placeholder="🔍 ابحث عن ألعابك هنا...">
+        <div id="postsList"></div>
+    </div>
+
+    <div id="sell" class="section">
+        <h2>بيع حسابك الآن</h2>
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size: 30px; color: #444;"></i>
+            <img id="preview" style="display:none">
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden onchange="handleImage(event)">
+        <input type="text" id="gameCat" placeholder="اسم اللعبة (مثال: ببجي)">
+        <input type="number" id="price" placeholder="السعر (DT)">
+        <input type="tel" id="waPhone" placeholder="رقم واتساب الوجهة">
+        <textarea id="desc" rows="3" placeholder="أدخل تفاصيل السكينات والمستوى..."></textarea>
+        <button class="btn-main" onclick="savePost()">نشر في Boudhina Sell</button>
+    </div>
+
+    <div id="profile" class="section">
+        <div style="text-align:center; padding: 20px;">
+            <i class="fa-solid fa-circle-user" style="font-size: 60px; color: var(--primary);"></i>
+            <h2 id="p-name">المستخدم</h2>
+            <p id="p-email" style="color:#666;"></p>
+        </div>
+        <h3>إعلاناتي</h3>
+        <div id="myPostsList"></div>
+    </div>
+
+    <div id="settings" class="section">
+        <h2>الإعدادات</h2>
+        <div style="background:var(--card); border-radius:15px; padding:15px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <span>الوضع الليلي</span>
+                <input type="checkbox" checked onchange="toggleTheme()" style="width:20px;">
+            </div>
+            <div style="margin-bottom:20px;">
+                <span>اللغة</span>
+                <select onchange="alert('اللغة العربية هي الافتراضية')">
+                    <option>العربية</option>
+                    <option>English</option>
+                </select>
+            </div>
+            <div style="color:red; cursor:pointer;" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <button class="nav-btn active-link" onclick="showPage('home', this)"><i class="fa-solid fa-house"></i></button>
+        <button class="nav-btn" onclick="showPage('sell', this)"><i class="fa-solid fa-circle-plus"></i></button>
+        <button class="nav-btn" onclick="showPage('profile', this)"><i class="fa-solid fa-id-card"></i></button>
+        <button class="nav-btn" onclick="showPage('settings', this)"><i class="fa-solid fa-gears"></i></button>
+    </nav>
+
+    <script>
+        let currentImg = "";
+        let sIndex = 0;
+
+        function register() {
+            const name = document.getElementById('reg-name').value;
+            const lname = document.getElementById('reg-lname').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if(!name || !lname || !email || !pass) return alert("أكمل جميع البيانات");
+            localStorage.setItem('user', JSON.stringify({name, lname, email}));
+            location.reload();
+        }
+
+        function loadUser() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if(user) {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('p-name').innerText = user.name + " " + user.lname;
+                document.getElementById('p-email').innerText = user.email;
+            }
+        }
+
+        function handleImage(e) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                currentImg = reader.result;
+                document.getElementById('preview').src = currentImg;
+                document.getElementById('preview').style.display = 'block';
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+
+        function savePost() {
+            const game = document.getElementById('gameCat').value;
+            const price = document.getElementById('price').value;
+            const phone = document.getElementById('waPhone').value;
+            const user = JSON.parse(localStorage.getItem('user'));
+
+            if(!game || !price || !phone || !currentImg) return alert("الرجاء إكمال البيانات");
+
+            const posts = JSON.parse(localStorage.getItem('gamePosts') || "[]");
+            posts.unshift({ id: Date.now(), game, price, phone, desc: document.getElementById('desc').value, img: currentImg, owner: user.name, email: user.email });
+            localStorage.setItem('gamePosts', JSON.stringify(posts));
+            alert("تم النشر بنجاح!");
+            location.reload();
+        }
+
+        function showPage(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-link'));
+            btn.classList.add('active-link');
+            if(id === 'profile') renderMyPosts();
+        }
+
+        function renderMyPosts() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const posts = JSON.parse(localStorage.getItem('gamePosts') || "[]");
+            const container = document.getElementById('myPostsList');
+            container.innerHTML = "";
+            posts.filter(p => p.email === user.email).forEach(p => {
+                container.innerHTML += `<div class="card"><img class="card-img" src="${p.img}"><div class="card-body"><b>${p.game}</b> - ${p.price} DT <button class="btn-main" style="background:#ff4757; color:#fff; margin-top:10px;" onclick="deletePost(${p.id})">حذف العرض</button></div></div>`;
+            });
+        }
+
+        function deletePost(id) {
+            let posts = JSON.parse(localStorage.getItem('gamePosts') || "[]");
+            posts = posts.filter(p => p.id !== id);
+            localStorage.setItem('gamePosts', JSON.stringify(posts));
+            location.reload();
+        }
+
+        function toggleTheme() { document.body.classList.toggle('light-mode'); }
+        function logout() { localStorage.removeItem('user'); location.reload(); }
+
+        window.onload = () => {
+            loadUser();
+            setInterval(() => {
+                sIndex = (sIndex + 1) % 2;
+                document.getElementById('mainSlider').style.transform = `translateX(${sIndex * 100}%)`;
+            }, 5000);
+
+            const posts = JSON.parse(localStorage.getItem('gamePosts') || "[]");
+            const list = document.getElementById('postsList');
+            posts.forEach(p => {
+                list.innerHTML += `
+                    <div class="card">
+                        <img class="card-img" src="${p.img}">
+                        <div class="card-body">
+                            <div style="display:flex; justify-content:space-between">
+                                <b style="font-size:18px">${p.game}</b> <span style="color:var(--primary); font-weight:bold;">${p.price} DT</span>
+                            </div>
+                            <p style="font-size:12px; color:#666">التاجر: ${p.owner}</p>
+                            <p style="font-size:14px; margin-bottom:10px;">${p.desc}</p>
+                            <button class="btn-main" style="background:var(--whatsapp); color:#fff;" onclick="window.open('https://wa.me/${p.phone}?text=مرحباً، أريد شراء حساب ${p.game} من Boudhina Sell')">
+                                <i class="fa-brands fa-whatsapp"></i> تواصل للشراء
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        };
+
+        function searchPosts() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('#home .card').forEach(c => {
+                c.style.display = c.innerText.toLowerCase().includes(q) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>
